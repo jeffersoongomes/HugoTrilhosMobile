@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hugo Trilhos 95 - Mobile</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    body {
+      margin: 0;
+      padding: 8px;
+      background: #0b0d12;
+      color: #f8fafc;
+      font-family: "Courier New", monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100dvh;
+    }
+
+    .tv-frame {
+      width: 100%;
+      max-width: 420px;
+      background: #1e2430;
+      border: 4px solid #334155;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);
+    }
+
+    .tv-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+
+    .led {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      margin-right: 4px;
+      box-shadow: 0 0 6px #22c55e;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #000;
+      border: 3px solid #090d16;
+      border-radius: 6px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .teclado-fone {
+      width: 100%;
+      max-width: 420px;
+      background: #171b24;
+      border: 3px solid #2d3648;
+      border-radius: 16px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    .visor-fone {
+      background: #0a0f0d;
+      border: 2px solid #26332d;
+      color: #4ade80;
+      font-size: 12px;
+      text-align: center;
+      padding: 5px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .grade-teclas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tecla {
+      background: #2b3344;
+      color: #f8fafc;
+      border: 2px solid #475569;
+      border-bottom-width: 5px;
+      border-radius: 10px;
+      padding: 10px 4px;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+
+    .tecla:active,
+    .tecla.ativa {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+      background: #3b475e;
+    }
+
+    .tecla .num {
+      font-size: 20px;
+    }
+
+    .tecla .sub {
+      font-size: 9px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .tecla-acao {
+      background: #1d4ed8;
+      border-color: #60a5fa;
+    }
+
+    .tecla-pulo {
+      background: #b45309;
+      border-color: #fbbf24;
+    }
+
+    .tecla-delay {
+      background: #374151;
+      border-color: #6b7280;
+    }
+
+    .tecla-delay.ligado {
+      background: #991b1b;
+      border-color: #f87171;
+    }
+  </style>
+</head>
+<body>
+  <div class="tv-frame">
+    <div class="tv-topo">
+      <span><span class="led"></span>CNT / HUGO 95</span>
+      <span id="statusModo">MODO: DIRETO</span>
+    </div>
+    <canvas id="telaHugo" width="240" height="180"></canvas>
+  </div>
+
+  <div class="teclado-fone">
+    <div class="visor-fone" id="visorTelefone">TECLA 4: ESQ | 5: PULA | 6: DIR</div>
+    <div class="grade-teclas">
+      <button class="tecla" data-tecla="1"><span class="num">1</span><span class="sub">SOM</span></button>
+      <button class="tecla" data-tecla="2"><span class="num">2</span><span class="sub">ABC</span></button>
+      <button class="tecla" data-tecla="3"><span class="num">3</span><span class="sub">DEF</span></button>
+
+      <button class="tecla tecla-acao" data-tecla="4"><span class="num">4</span><span class="sub">◄ ESQ</span></button>
+      <button class="tecla tecla-pulo" data-tecla="5"><span class="num">5</span><span class="sub">▲ PULA</span></button>
+      <button class="tecla tecla-acao" data-tecla="6"><span class="num">6</span><span class="sub">DIR ►</span></button>
+
+      <button class="tecla" data-tecla="7"><span class="num">7</span><span class="sub">PQRS</span></button>
+      <button class="tecla" data-tecla="8"><span class="num">8</span><span class="sub">TUV</span></button>
+      <button class="tecla tecla-delay" id="btnDelay" data-tecla="9"><span class="num">9</span><span class="sub">ATRASO TV</span></button>
+    </div>
+  </div>
+
+  <script src="jogo.js"></script>
+</body>
+</html>
